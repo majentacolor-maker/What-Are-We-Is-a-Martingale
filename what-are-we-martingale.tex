@@ -1,0 +1,242 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=0.95in,top=0.85in,footskip=0.45in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+
+% ---- author block: change these three lines to rebrand the paper ----
+\newcommand{\authorname}{Jimmy Edgar}
+\newcommand{\authoraffil}{Independent Researcher, Department of Undefined Relationships}
+\newcommand{\footerline}{@jimmyedgar $\cdot$ Working Paper No.\ $1/365$}
+% ----------------------------------------------------------------------
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\ttfamily \footerline}
+\fancyfoot[R]{\small \thepage}
+
+\captionsetup{font=small,labelfont=bf}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\F}{\mathcal{F}}
+
+\title{\vspace{-1.2cm}\Large ``What Are We'' Is a Martingale: An Optional Stopping Proof That There Is No Good Time to Ask, and a Gambler's Ruin Model of the Situationship}
+\author{\authorname\\[2pt]\normalsize \authoraffil}
+\date{November 29, 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+\noindent Considerable effort is spent choosing the right moment to ask ``what are we''. We show that the effort is wasted. If the perceived status of a situationship moves by one unit a day, up or down with equal probability, between Ghosted and Official, it is a bounded martingale, and Doob's optional stopping theorem implies that no rule for when to ask, whether after the third date, after meeting the friends, when the vibes are at their best, or never, changes the expected answer. The only rule that improves the answer requires removing the possibility of being ghosted and waiting an infinite expected time. The same walk is a gambler's ruin: starting from one good date, the situationship becomes official with probability $1/365$ and lasts $364$ days on average, one short of an anniversary. Half of all situationships end on day one. Conditional on becoming official, the expected wait is $121.6$ years; conditional on being ghosted, it is exactly $243$ days.
+\end{abstract}
+
+\section{Model}
+
+\begin{definition}[Situationship walk]\label{def:walk}
+The perceived status of a situationship on day $n$ is $X_n\in\{0,1,\dots,N\}$, where $0$ is \emph{Ghosted} and $N$ is \emph{Official}. Each day brings one net signal, good or bad with probability $\tfrac12$ each, independently of the past, so $X_{n+1}=X_n\pm1$ until $X$ first hits $\{0,N\}$, at time $T$, after which it stays put. We write $\F_n$ for everything observable by day $n$ and set $X_0=k$.
+\end{definition}
+
+\begin{definition}[The question]\label{def:question}
+A \emph{rule for asking} is a stopping time $\tau$: the decision to ask on day $n$ may depend on $\F_n$ but not on the future. Asked on day $\tau$, ``what are we'' returns the answer $A_\tau=X_{\tau\wedge T}/N\in[0,1]$. Never asking ($\tau=\infty$) is allowed; the answer is then delivered by the absorbing state.
+\end{definition}
+
+\begin{theorem}[Main theorem]\label{thm:main}
+The following hold.
+\begin{enumerate}\itemsep0pt
+\item[(i)] For every rule for asking, $\E[A_\tau]=k/N$. There is no good time to ask.
+\item[(ii)] The situationship becomes Official before Ghosted with probability $k/N$, after an expected $k(N-k)$ days.
+\item[(iii)] With one good date and a year of credit required, $k=1$ and $N=365$: it becomes Official with probability $1/365$, lasts $364$ days on average and $1$ day at the median, and, conditional on becoming Official, takes $44{,}408$ days, or $121.6$ years. Conditional on Ghosted, it takes exactly $243$ days.
+\end{enumerate}
+\end{theorem}
+
+\noindent Part (i) is proved in Section~\ref{sec:ost} and parts (ii) and (iii) in Section~\ref{sec:ruin}.
+
+\section{No Good Time to Ask}\label{sec:ost}
+
+\begin{theorem}[Optional stopping \cite{doob1953,williams1991}]\label{thm:ost}
+Let $(X_n)$ be a martingale and $\tau$ a stopping time. Then $X_\tau$ is integrable and $\E X_\tau=\E X_0$ if any one of the following holds: (a) $\tau\le m$ for a constant $m$; (b) $\E\tau<\infty$ and $|X_{n+1}-X_n|\le c$ for all $n$; (c) $\tau<\infty$ almost surely and $|X_{n\wedge\tau}|\le K$ for all $n$.
+\end{theorem}
+
+\begin{proposition}[Status is a probability]\label{prop:doob}
+$X$ is a martingale, and $X_n/N=\Pr(\text{Official}\mid\F_n)$. The perceived status is the conditional probability that it works out, and it is a fair game.
+\end{proposition}
+
+\begin{proof}
+Before $T$, $\E[X_{n+1}\mid\F_n]=\tfrac12(X_n+1)+\tfrac12(X_n-1)=X_n$, and after $T$, $X$ is constant. By the Markov property and Theorem~\ref{thm:ruin} below, the probability of hitting $N$ before $0$ from $X_n$ is $X_n/N$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(i)]
+The time $\sigma=\tau\wedge T$ is a stopping time, finite almost surely because $T$ is (Theorem~\ref{thm:ruin}), and $0\le X_{n\wedge\sigma}\le N$. By Theorem~\ref{thm:ost}(c), $\E X_\sigma=X_0=k$, so $\E A_\tau=k/N$.
+\end{proof}
+
+\begin{corollary}[Common rules]\label{cor:rules}
+Each of the following leaves the expected answer at $k/N$: asking on day $3$; asking after meeting the friends; asking when the status first exceeds its starting value by $j$, or else when ghosted; asking at the first sign of trouble; and never asking. Under the third rule, the question is asked at a high of $k+j$ with probability $k/(k+j)$, and the rest of the time it is answered by silence.
+\end{corollary}
+
+\begin{proof}
+All are stopping times. For the third, optional stopping gives $(k+j)\Pr(\text{high first})=k$.
+\end{proof}
+
+\begin{remark}
+The question can still be asked well or badly in the sense of variance: asking immediately gives the answer $k/N$ with certainty, while never asking gives $0$ or $1$. Only the mean is fixed. Choosing when to ask is choosing how much uncertainty to experience, not how the answer comes out.
+\end{remark}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.95\textwidth, height=6cm,
+  xmin=0, xmax=46, ymin=-0.6, ymax=11.2, clip=false,
+  xlabel={day $n$}, ylabel={perceived status $X_n$},
+  ytick={0,3,5,7,10}, yticklabels={0 Ghosted,3,5,7,10 Official},
+  axis lines=left, tick label style={font=\footnotesize}, label style={font=\footnotesize}]
+  \fill[green!8] (axis cs:0,10) rectangle (axis cs:46,11.2);
+  \fill[red!7] (axis cs:0,-0.6) rectangle (axis cs:46,0);
+  \draw[green!45!black,thick] (axis cs:0,10) -- (axis cs:46,10);
+  \draw[red!60!black,thick] (axis cs:0,0) -- (axis cs:46,0);
+  \addplot[thick,green!50!black,mark=none] coordinates {(0,3) (1,4) (2,5) (3,6) (4,7) (5,6) (6,7) (7,6) (8,5) (9,4) (10,5) (11,6) (12,7) (13,8) (14,9) (15,8) (16,9) (17,8) (18,7) (19,8) (20,7) (21,6) (22,7) (23,6) (24,7) (25,6) (26,7) (27,8) (28,9) (29,10)};
+  \addplot[thick,teal!70!black,mark=none] coordinates {(0,3) (1,4) (2,5) (3,6) (4,5) (5,6) (6,5) (7,4) (8,5) (9,4) (10,5) (11,6) (12,5) (13,6) (14,7) (15,8) (16,7) (17,8) (18,7) (19,6) (20,5) (21,6) (22,7) (23,8) (24,9) (25,10)};
+  \addplot[thick,orange!80!black,mark=none] coordinates {(0,3) (1,2) (2,1) (3,2) (4,3) (5,4) (6,3) (7,4) (8,3) (9,2) (10,3) (11,2) (12,1) (13,2) (14,3) (15,2) (16,1) (17,0)};
+  \addplot[thick,red!70!black,mark=none] coordinates {(0,3) (1,2) (2,1) (3,0)};
+  \addplot[thick,violet!80!black,mark=none] coordinates {(0,3) (1,2) (2,1) (3,2) (4,3) (5,2) (6,3) (7,4) (8,5) (9,4) (10,3) (11,2) (12,1) (13,2) (14,3) (15,4) (16,3) (17,2) (18,3) (19,4) (20,5) (21,6) (22,7) (23,6) (24,5) (25,4) (26,5) (27,6) (28,7) (29,6) (30,5) (31,6) (32,5) (33,6) (34,5) (35,6) (36,5) (37,4) (38,3) (39,4) (40,3) (41,2) (42,1) (43,0)};
+  \fill[violet!80!black] (axis cs:22,7) circle (2.2pt);
+  \node[font=\scriptsize,violet!80!black,anchor=west] (ask) at (axis cs:33,8.7) {asked here: $A=0.7$};
+  \draw[->,violet!80!black,thin] (ask.west) to[out=180,in=60] (axis cs:22.3,7.3);
+  \node[font=\scriptsize,anchor=south west,red!70!black] at (axis cs:3.2,0.05) {day 3};
+\end{axis}
+\end{tikzpicture}
+\caption{Five situationships with $N=10$ and $k=3$ (illustrative; Definition~\ref{def:walk}). Two become Official; three are Ghosted, one of them after asking at its peak and receiving the answer $0.7$. By Theorem~\ref{thm:main}(i), the average answer over all rules and all situationships is $0.3$.}
+\label{fig:paths}
+\end{figure}
+
+\begin{proposition}[Without an exit]\label{prop:noexit}
+Suppose the situationship cannot end, so that $X$ is a simple random walk on all of $\mathbb Z$, and the rule is to ask the first time things are better than they were, $\tau=\min\{n:X_n=k+1\}$. Then $\tau<\infty$ almost surely and $A_\tau=(k+1)/N>k/N$ with certainty, but $\E\tau=\infty$, and $\Pr(\tau>364)=\binom{364}{182}4^{-182}\approx4.2\%$.
+\end{proposition}
+
+\begin{proof}
+The walk on $\mathbb Z$ is recurrent \cite{polya1921}, so it reaches $k+1$. For the simple walk $\Pr(\tau>2m)=\Pr(S_{2m}=0)=\binom{2m}{m}4^{-m}\sim(\pi m)^{-1/2}$ \cite{feller1968}, whose sum over $m$ diverges, so $\E\tau=\infty$. Theorem~\ref{thm:ost} does not apply: (a) and (b) fail because $\tau$ is unbounded with infinite mean, and (c) fails because $X$ is unbounded below.
+\end{proof}
+
+\noindent Waiting for the right moment works only if you cannot be ghosted in the meantime, and even then one person in 24 is still waiting a year later. This is the dating form of the doubling strategy from which the martingale takes its name \cite{mansuy2009}: it always wins, eventually, given unlimited resources.
+
+\section{The Gambler's Ruin}\label{sec:ruin}
+
+\begin{theorem}[Gambler's ruin \cite{huygens1657,demoivre1718,feller1968}]\label{thm:ruin}
+Started from $k$, the walk of Definition~\ref{def:walk} is absorbed in finite time, $\E T<\infty$, and
+\[
+\Pr(\text{Official})=\frac kN,\qquad \E T=k(N-k).
+\]
+\end{theorem}
+
+\begin{proof}
+From any state, $N$ consecutive good days end the situationship; this has probability $2^{-N}$ in each block of $N$ days, so $\Pr(T>mN)\le(1-2^{-N})^m$ and $\E T<\infty$. Apply Theorem~\ref{thm:ost}(b) to the martingales $X_n$ and $X_n^2-n$, whose increments are bounded before $T$: $\E X_T=k$ gives $N\Pr(\text{Official})=k$, and $\E X_T^2-\E T=k^2$ gives $\E T=N\cdot k-k^2$.
+\end{proof}
+
+\begin{theorem}[Conditional durations]\label{thm:cond}
+Conditional on becoming Official, $\E T=(N^2-k^2)/3$; conditional on being Ghosted, $\E T=k(2N-k)/3$. Moreover $\operatorname{Var}T=k(N-k)\big[(N-k)^2+k^2-2\big]/3$.
+\end{theorem}
+
+\begin{proof}
+Conditioned on hitting $N$ first, the walk is Markov with up-probability $(x+1)/(2x)$ from $x$ (Doob's $h$-transform with $h(x)=x$). The function $f(x)=(N^2-x^2)/3$ satisfies $f(N)=0$ and
+\[
+f(x)=1+\tfrac{x+1}{2x}f(x+1)+\tfrac{x-1}{2x}f(x-1),
+\]
+since $(x+1)^3+(x-1)^3=2x^3+6x$; this system has a unique solution because the conditioned chain is absorbed in finite expected time. The Ghosted case follows by the symmetry $x\mapsto N-x$. The variance satisfies the analogous first-step recursion for the second moment, $s(x)=1+t(x+1)+t(x-1)+\tfrac12[s(x+1)+s(x-1)]$ with $t(x)=x(N-x)$, which the stated polynomial solves.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(ii)--(iii)]
+Part (ii) is Theorem~\ref{thm:ruin}. With $k=1$, $N=365$: $\Pr(\text{Official})=1/365$ and $\E T=364$. On day one the status moves to $0$ or $2$ with equal probability, so $\Pr(T=1)=\tfrac12$ and the median is $1$. Theorem~\ref{thm:cond} gives $(365^2-1)/3=44{,}408$ days, which is $121.6$ years, and $(2\cdot365-1)/3=243$ days.
+\end{proof}
+
+\begin{corollary}[The average situationship]\label{cor:avg}
+With $k=1$ and $N=365$, the standard deviation of the duration is $4{,}009$ days, or $11.0$ years. The chance of becoming Official equals the chance that today is your birthday. The expected duration is maximised by starting from $k=182$ or $183$, at $33{,}306$ days, or $91.2$ years.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:cond} with $k=1$, $N=365$ gives $\operatorname{Var}T=364\cdot(364^2-1)/3=16{,}076{,}060$. The parabola $k(365-k)$ is maximised at the integers nearest $182.5$.
+\end{proof}
+
+\noindent The 121.6-year figure explains why most people do not wait for a fair walk to become official. Those who do are now in their second century.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  name=left, width=0.48\textwidth, height=5.6cm,
+  xmin=0, xmax=365, ymin=0, ymax=1.05,
+  xlabel={starting status $k$}, ylabel={$\Pr(\text{Official})$},
+  xtick={0,100,200,300,365},
+  axis lines=left, tick label style={font=\footnotesize}, label style={font=\footnotesize},
+  samples=200, domain=0:365]
+  \addplot[very thick,blue!70!black] {x/365};
+  \addplot[thick,dashed,green!45!black] {(1-(49/51)^x)/(1-(49/51)^365)};
+  \addplot[thick,dotted,red!70!black] {((51/49)^x-1)/((51/49)^365-1)};
+  \node[font=\scriptsize,anchor=west,green!40!black] at (axis cs:100,0.85) {$p=0.51$};
+  \node[font=\scriptsize,anchor=north west,blue!70!black] at (axis cs:200,0.45) {fair: $k/N$};
+  \node[font=\scriptsize,anchor=west,red!70!black] at (axis cs:190,0.1) {$p=0.49$};
+\end{axis}
+\begin{axis}[
+  at={(left.east)}, anchor=west, xshift=1.2cm,
+  width=0.48\textwidth, height=5.6cm,
+  xmin=0, xmax=365, ymin=0, ymax=112,
+  xlabel={starting status $k$}, ylabel={$\E T$ (years)},
+  xtick={0,100,200,300,365},
+  axis lines=left, tick label style={font=\footnotesize}, label style={font=\footnotesize},
+  samples=200, domain=0:365]
+  \addplot[very thick,blue!70!black] {x*(365-x)/365.25};
+  \fill[red!70!black] (axis cs:1,0.9966) circle (2pt);
+  \node[font=\scriptsize,anchor=south west,align=left] at (axis cs:8,3) {$k=1$: 364 days};
+  \node[font=\scriptsize,anchor=south] at (axis cs:182.5,91.5) {91.2 years};
+\end{axis}
+\end{tikzpicture}
+\caption{Left: probability of becoming Official from status $k$ with $N=365$, for a fair walk (Theorem~\ref{thm:ruin}) and with a one-point daily edge or deficit (Proposition~\ref{prop:effort}). Right: expected duration $k(N-k)$ days of the fair walk, in years.}
+\label{fig:ruin}
+\end{figure}
+
+\begin{proposition}[Effort]\label{prop:effort}
+If each day is good with probability $p\neq\tfrac12$ and $r=(1-p)/p$, then $r^{X_n}$ is a martingale \cite{demoivre1718} and $\Pr(\text{Official})=(1-r^k)/(1-r^N)$. With $k=1$ and $N=365$: at $p=0.51$ this is $3.92\%$, fourteen times the fair value; at $p=0.49$ it is $1.86\times10^{-8}$, about one in $54$ million, and the expected duration falls to $50$ days.
+\end{proposition}
+
+\begin{proof}
+$\E[r^{X_{n+1}}\mid\F_n]=r^{X_n}(pr+q/r)=r^{X_n}(q+p)=r^{X_n}$ before $T$, with $q=1-p$. The martingale is bounded on $\{0,\dots,N\}$, so Theorem~\ref{thm:ost}(c) gives $r^k=\Pr(\text{Official})\,r^N+(1-\Pr(\text{Official}))$. The duration follows from the martingale $X_n-(p-q)n$ and Theorem~\ref{thm:ost}(b): $\E T=(N\Pr(\text{Official})-k)/(p-q)$.
+\end{proof}
+
+\noindent The fair walk is therefore a knife edge. One percentage point of daily effort is worth more than any amount of timing, which by Theorem~\ref{thm:main}(i) is worth nothing.
+
+\section{Conclusion}
+
+A situationship whose status is a fair game is a bounded martingale, and no stopping rule can extract value from a bounded martingale. Asking ``what are we'' at the perfect moment yields, on average, the same answer as asking at a random one, or never asking and waiting to find out. In an earlier paper asking was modelled as a bank run \cite{edgar2026c}; here it is merely irrelevant, which is worse. Absent effort, the situationship ends on day one half the time, lasts a year on average, and becomes official in about one case in 365, typically in the twenty-second century. In companion work the relationship that survives the question is treated as an absorbing Markov chain \cite{edgar2026d}.
+
+\paragraph{Data and code availability.} None, as is traditional.
+
+\begin{thebibliography}{99}\small
+\bibitem{demoivre1718} A.~de~Moivre. \emph{The Doctrine of Chances}. W.~Pearson, London, 1718.
+\bibitem{doob1953} J.~L. Doob. \emph{Stochastic Processes}. Wiley, 1953.
+\bibitem{edgar2026c} J.~Edgar. The situationship is a Ponzi scheme. Working Paper No.\ $t^\star\approx3$, 2026.
+\bibitem{edgar2026d} J.~Edgar. What happens after you text back: The relationship as an absorbing Markov chain. Working Paper No.\ $26/37$, 2026.
+\bibitem{feller1968} W.~Feller. \emph{An Introduction to Probability Theory and Its Applications}, Vol.~I. Wiley, 3rd ed., 1968.
+\bibitem{huygens1657} C.~Huygens. De ratiociniis in ludo aleae. In F.~van Schooten, \emph{Exercitationum Mathematicarum Libri Quinque}, Elsevier, Leiden, 1657.
+\bibitem{mansuy2009} R.~Mansuy. The origins of the word ``martingale''. \emph{Electronic Journal for History of Probability and Statistics}, 5(1), 2009.
+\bibitem{polya1921} G.~P\'olya. \"Uber eine Aufgabe der Wahrscheinlichkeitsrechnung betreffend die Irrfahrt im Stra{\ss}ennetz. \emph{Mathematische Annalen}, 84:149--160, 1921.
+\bibitem{williams1991} D.~Williams. \emph{Probability with Martingales}. Cambridge University Press, 1991.
+\end{thebibliography}
+
+\end{document}
